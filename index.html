@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Club Social y Deportivo Trujui Infantil</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rojo:#CC0000; --rojo-claro:#ff2222;
+    --negro:#0a0a0a; --negro-medio:#1a1a1a; --negro-suave:#222;
+    --gris-oscuro:#2d2d2d; --gris:#555; --gris-claro:#999; --blanco:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Barlow',sans-serif;background:var(--negro);color:var(--blanco);overflow-x:hidden;}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,10,10,0.97);backdrop-filter:blur(8px);border-bottom:2px solid var(--rojo);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:64px;}
+  .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .nav-logo-img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+  .nav-nombre{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:17px;color:var(--blanco);line-height:1.1;}
+  .nav-nombre span{color:var(--rojo);}
+  .nav-links{display:flex;gap:0;list-style:none;}
+  .nav-links a{color:var(--gris-claro);text-decoration:none;font-size:13px;font-weight:500;padding:0 13px;height:64px;display:flex;align-items:center;transition:color .2s,background .2s;}
+  .nav-links a:hover{color:var(--blanco);background:rgba(204,0,0,0.15);}
+  .nav-inscribite{background:var(--rojo)!important;color:#fff!important;font-weight:600!important;}
+  .nav-inscribite:hover{background:var(--rojo-claro)!important;}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;}
+  .hamburger span{width:24px;height:2px;background:var(--blanco);display:block;}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 2rem 4rem;background:var(--negro);position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(204,0,0,0.15) 0%,transparent 70%);pointer-events:none;}
+  .hero-logo-wrap{width:200px;height:200px;border-radius:50%;overflow:hidden;margin-bottom:2rem;box-shadow:0 0 40px rgba(204,0,0,0.35);flex-shrink:0;}
+  .hero-logo-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+  .hero-año{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:var(--rojo);letter-spacing:4px;text-transform:uppercase;margin-bottom:1.2rem;border:1px solid rgba(204,0,0,0.4);padding:6px 18px;display:inline-block;}
+  .hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.8rem,9vw,6.5rem);line-height:.9;color:var(--blanco);text-transform:uppercase;margin-bottom:.5rem;}
+  .hero h1 em{color:var(--rojo);font-style:normal;}
+  .hero-sub{font-size:15px;color:var(--gris-claro);max-width:520px;margin:1.5rem auto 2.5rem;line-height:1.6;}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+  .btn-rojo{background:var(--rojo);color:#fff;border:none;padding:14px 32px;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:1px;cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s,transform .15s;}
+  .btn-rojo:hover{background:var(--rojo-claro);transform:translateY(-2px);}
+  .btn-borde{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.3);padding:14px 32px;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:1px;cursor:pointer;text-decoration:none;display:inline-block;transition:border-color .2s,transform .15s;}
+  .btn-borde:hover{border-color:var(--rojo);color:var(--rojo);transform:translateY(-2px);}
+  .hero-stats{display:flex;gap:0;margin-top:4rem;border:1px solid rgba(255,255,255,.1);flex-wrap:wrap;}
+  .hero-stat{padding:1.5rem 2rem;text-align:center;border-right:1px solid rgba(255,255,255,.1);flex:1 1 auto;}
+  .hero-stat:last-child{border-right:none;}
+  .hero-stat-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.2rem;color:var(--rojo);}
+  .hero-stat-label{font-size:11px;color:var(--gris-claro);text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+
+  /* SHARED */
+  section{padding:80px 0;}
+  .container{max-width:1100px;margin:0 auto;padding:0 2rem;}
+  .seccion-kicker{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:var(--rojo);letter-spacing:3px;text-transform:uppercase;margin-bottom:.5rem;}
+  .seccion-titulo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(1.8rem,4vw,3rem);text-transform:uppercase;color:var(--blanco);line-height:1;}
+  .linea-roja{width:48px;height:4px;background:var(--rojo);margin-top:1rem;margin-bottom:2rem;}
+
+  /* HISTORIA */
+  #historia{background:var(--negro-medio);}
+  .historia-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+  .historia-texto p{color:#bbb;line-height:1.8;font-size:15px;margin-bottom:1rem;}
+  .historia-texto p strong{color:var(--blanco);}
+  .valores-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.5rem;}
+  .valor-item{background:rgba(204,0,0,0.08);border:1px solid rgba(204,0,0,0.2);padding:.75rem 1rem;display:flex;align-items:center;gap:.6rem;font-size:13px;color:#ccc;}
+  .valor-item span{font-size:16px;}
+  .timeline-item{display:flex;gap:1.5rem;padding:1.25rem 0;border-bottom:1px solid rgba(255,255,255,.07);}
+  .timeline-item:last-child{border-bottom:none;}
+  .timeline-año{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.4rem;color:var(--rojo);min-width:60px;line-height:1.2;padding-top:2px;}
+  .timeline-desc{font-size:13px;color:#aaa;line-height:1.6;}
+  .timeline-desc strong{color:var(--blanco);display:block;margin-bottom:2px;font-size:14px;}
+
+  /* SEDES */
+  #sedes{background:var(--negro);}
+  .sedes-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+  .sede-card{background:var(--negro-medio);border:1px solid rgba(255,255,255,.07);padding:2rem;position:relative;overflow:hidden;}
+  .sede-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--rojo);}
+  .sede-card-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:3rem;color:rgba(204,0,0,0.15);position:absolute;top:1rem;right:1.5rem;line-height:1;}
+  .sede-card-titulo{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;text-transform:uppercase;color:var(--blanco);margin-bottom:.5rem;}
+  .sede-card-subtitulo{font-size:12px;color:var(--rojo);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem;}
+  .sede-card-dato{display:flex;align-items:flex-start;gap:.6rem;margin-bottom:.6rem;font-size:14px;color:#bbb;}
+  .sede-card-dato strong{color:var(--blanco);}
+
+  /* MICRO */
+  #micro{background:var(--negro-medio);}
+  .micro-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem;align-items:center;}
+  .micro-fotos{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .micro-foto-principal{grid-column:1 / -1;width:100%;aspect-ratio:16/9;object-fit:cover;border:2px solid rgba(204,0,0,.3);display:block;}
+  .micro-foto-secundaria{width:100%;aspect-ratio:4/3;object-fit:cover;border:2px solid rgba(204,0,0,.2);display:block;}
+  .micro-badge{background:var(--rojo);color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:2px;padding:6px 16px;display:inline-block;margin-bottom:1rem;}
+  .micro-texto p{color:#bbb;font-size:15px;line-height:1.7;margin-bottom:1rem;}
+  .micro-texto p strong{color:var(--blanco);}
+
+  /* ACTIVIDADES */
+  #actividades{background:var(--negro);}
+  .actividades-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;}
+  .actividad-card{background:var(--negro-medio);border:1px solid rgba(255,255,255,.07);overflow:hidden;transition:border-color .2s,transform .2s;}
+  .actividad-card:hover{border-color:var(--rojo);transform:translateY(-4px);}
+  .act-img{width:100%;height:200px;object-fit:cover;display:block;background:var(--gris-oscuro);}
+  .act-img-placeholder{width:100%;height:200px;background:var(--gris-oscuro);display:flex;align-items:center;justify-content:center;font-size:3.5rem;}
+  .act-body{padding:1.25rem;}
+  .act-nombre{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.3rem;text-transform:uppercase;color:var(--blanco);margin-bottom:.4rem;}
+  .act-desc{font-size:13px;color:#999;line-height:1.5;margin-bottom:.75rem;}
+  .act-horarios{display:flex;flex-direction:column;gap:4px;}
+  .act-horario{font-size:12px;color:var(--rojo);font-weight:600;}
+  .act-contacto{font-size:11px;color:#777;margin-top:6px;}
+
+  /* NOTICIAS */
+  #noticias{background:var(--negro-medio);}
+  .noticias-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;}
+  .noticia-card{background:var(--negro);border:1px solid rgba(255,255,255,.07);overflow:hidden;transition:border-color .2s,transform .2s;}
+  .noticia-card:hover{border-color:var(--rojo);transform:translateY(-4px);}
+  .noticia-img{width:100%;height:200px;object-fit:cover;display:block;}
+  .noticia-img-placeholder{width:100%;height:200px;background:var(--gris-oscuro);display:flex;align-items:center;justify-content:center;font-size:3rem;}
+  .noticia-body{padding:1.25rem;}
+  .noticia-tag{font-size:10px;font-weight:700;color:var(--rojo);text-transform:uppercase;letter-spacing:2px;margin-bottom:.5rem;}
+  .noticia-titulo{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.2rem;color:var(--blanco);line-height:1.3;margin-bottom:.5rem;}
+  .noticia-texto{font-size:13px;color:#999;line-height:1.6;margin-bottom:.75rem;}
+  .noticia-fecha{font-size:11px;color:var(--gris-claro);}
+
+  /* CONTACTO */
+  #contacto{background:var(--negro);}
+  .contacto-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+  .contacto-datos{display:flex;flex-direction:column;gap:1rem;}
+  .contacto-dato{display:flex;gap:1rem;align-items:flex-start;}
+  .contacto-icono{width:40px;height:40px;background:rgba(204,0,0,.15);border:1px solid rgba(204,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .contacto-label{font-size:11px;color:var(--gris-claro);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+  .contacto-val{font-size:15px;color:var(--blanco);font-weight:500;}
+  .red-link{display:flex;align-items:center;gap:.75rem;padding:.875rem 1rem;border:1px solid rgba(255,255,255,.08);text-decoration:none;color:var(--blanco);font-size:14px;transition:border-color .2s,background .2s;margin-bottom:.5rem;}
+  .red-link:hover{border-color:var(--rojo);background:rgba(204,0,0,.08);}
+  .red-link em{font-style:normal;color:var(--gris-claro);font-size:12px;margin-left:auto;}
+  .mapa-container{height:350px;border:1px solid rgba(255,255,255,.08);overflow:hidden;}
+  .mapa-container iframe{width:100%;height:100%;border:none;}
+
+  /* INSCRIPCIÓN */
+  #inscripcion{background:var(--negro-medio);}
+  .inscripcion-wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:4rem;align-items:start;}
+  .inscripcion-info p{color:#aaa;font-size:15px;line-height:1.7;margin-bottom:1.5rem;}
+  .precios-tabla{border:1px solid rgba(255,255,255,.08);}
+  .precio-row{display:flex;justify-content:space-between;align-items:center;padding:.875rem 1rem;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px;}
+  .precio-row:last-child{border-bottom:none;}
+  .precio-act{color:#ccc;}
+  .precio-val{color:var(--rojo);font-weight:600;font-family:'Barlow Condensed',sans-serif;font-size:16px;}
+  
+
+  /* FOOTER */
+  footer{background:#050505;border-top:2px solid var(--rojo);padding:3rem 0 1.5rem;}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:2rem;}
+  .footer-logo-wrap{width:72px;height:72px;border-radius:50%;overflow:hidden;margin-bottom:1rem;}
+  .footer-logo-wrap img{width:100%;height:100%;object-fit:cover;}
+  .footer-nombre{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.1rem;text-transform:uppercase;margin-bottom:.5rem;}
+  .footer-desc{font-size:13px;color:#666;line-height:1.6;}
+  .footer-col h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--rojo);margin-bottom:1rem;}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:6px;}
+  .footer-col ul li a{color:#777;text-decoration:none;font-size:13px;transition:color .2s;}
+  .footer-col ul li a:hover{color:var(--blanco);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#555;}
+  .admin-link{color:#1a1a1a!important;text-decoration:none;font-size:11px;transition:color .3s;}
+  .admin-link:hover{color:#555!important;}
+
+  /* ADMIN */
+  #admin-overlay{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);backdrop-filter:blur(6px);align-items:center;justify-content:center;}
+  #admin-overlay.abierto{display:flex;}
+  .admin-modal{background:var(--negro-medio);border:2px solid var(--rojo);width:100%;max-width:620px;max-height:90vh;overflow-y:auto;padding:2rem;position:relative;}
+  .admin-cerrar{position:absolute;top:1rem;right:1rem;background:none;border:none;color:#999;font-size:22px;cursor:pointer;padding:4px 8px;}
+  .admin-cerrar:hover{color:var(--blanco);}
+  .admin-titulo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.8rem;text-transform:uppercase;margin-bottom:1.5rem;}
+  .admin-titulo span{color:var(--rojo);}
+  #gestion-panel{display:none;}
+  .admin-form{display:flex;flex-direction:column;gap:1rem;}
+  .admin-form input,.admin-form textarea,.admin-form select{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:var(--blanco);padding:12px 14px;font-size:14px;font-family:'Barlow',sans-serif;outline:none;width:100%;}
+  .admin-form input:focus,.admin-form textarea:focus{border-color:var(--rojo);}
+  .admin-form textarea{min-height:90px;resize:vertical;}
+  .admin-btn-rojo{background:var(--rojo);color:#fff;border:none;padding:12px 24px;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;text-transform:uppercase;cursor:pointer;}
+  .admin-btn-rojo:hover{background:var(--rojo-claro);}
+  .login-error{color:#ff6b6b;font-size:13px;display:none;}
+  .tab-btns{display:flex;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:1.5rem;}
+  .tab-btn{padding:10px 20px;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;background:none;border:none;color:#777;cursor:pointer;border-bottom:3px solid transparent;transition:color .2s;margin-bottom:-1px;}
+  .tab-btn.activo{color:var(--blanco);border-bottom-color:var(--rojo);}
+  .tab-panel{display:none;}
+  .tab-panel.activo{display:block;}
+  .upload-area{border:2px dashed rgba(255,255,255,.15);padding:1.5rem;text-align:center;cursor:pointer;transition:border-color .2s;position:relative;}
+  .upload-area:hover{border-color:var(--rojo);}
+  .upload-area input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+  .upload-texto{color:#777;font-size:13px;}
+  .upload-texto strong{color:var(--gris-claro);display:block;margin-bottom:4px;}
+  #preview-img{max-width:100%;max-height:160px;object-fit:contain;display:none;margin-top:.75rem;}
+  .noticia-admin-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.75rem;}
+  .noticia-admin-titulo{font-size:14px;color:var(--blanco);flex:1;}
+  .noticia-admin-fecha{font-size:11px;color:#666;}
+  .btn-borrar{background:rgba(204,0,0,.2);border:1px solid rgba(204,0,0,.4);color:var(--rojo);padding:6px 12px;font-size:12px;cursor:pointer;}
+  .btn-borrar:hover{background:rgba(204,0,0,.4);}
+  .ok-msg{color:#4caf50;font-size:13px;background:rgba(0,180,80,.1);border:1px solid rgba(0,180,80,.3);padding:10px 14px;display:none;margin-top:.5rem;}
+  .admin-sep{height:1px;background:rgba(255,255,255,.08);margin:1.5rem 0;}
+
+  /* LIGHTBOX */
+  #lightbox{display:none;position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.93);align-items:center;justify-content:center;cursor:zoom-out;}
+  #lightbox.abierto{display:flex;}
+  #lightbox-img{max-width:90vw;max-height:80vh;object-fit:contain;box-shadow:0 0 60px rgba(204,0,0,.3);border:1px solid rgba(204,0,0,.2);}
+  #lightbox-info{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;}
+  #lightbox-nombre{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.4rem;text-transform:uppercase;color:#fff;margin-bottom:.3rem;}
+  #lightbox-desc{font-size:13px;color:#aaa;max-width:500px;}
+  #lightbox-cerrar{position:absolute;top:1.5rem;right:2rem;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;opacity:.7;line-height:1;}
+  #lightbox-cerrar:hover{opacity:1;color:var(--rojo);}
+  .actividad-card{cursor:pointer;}
+
+  /* MOBILE */
+  @media(max-width:768px){
+    .nav-links{display:none;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--negro-medio);border-bottom:2px solid var(--rojo);}
+    .nav-links.abierto{display:flex;}
+    .nav-links a{height:48px;padding:0 2rem;border-bottom:1px solid rgba(255,255,255,.06);}
+    .hamburger{display:flex;}
+    .historia-grid,.contacto-grid,.inscripcion-wrap,.footer-grid,.micro-grid,.sedes-grid{grid-template-columns:1fr;gap:2rem;}
+    .form-row-2{grid-template-columns:1fr;}
+    .hero-logo-wrap{width:140px;height:140px;}
+    .valores-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#inicio">
+    <img class="nav-logo-img" src="imagenes/img_01.jpg" alt="Logo Club Trujui Infantil">
+    <div class="nav-nombre">Trujui<br><span>Infantil</span></div>
+  </a>
+  <ul class="nav-links" id="nav-menu">
+    <li><a href="#historia">Historia</a></li>
+    <li><a href="#sedes">Sedes</a></li>
+    <li><a href="#micro">Nuestro Micro</a></li>
+    <li><a href="#actividades">Actividades</a></li>
+    <li><a href="#noticias">Noticias</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#inscripcion" class="nav-inscribite">Sumate al club</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-logo-wrap">
+    <img src="imagenes/img_02.jpg" alt="Club Trujui Infantil">
+  </div>
+  <div class="hero-año">Trujui, San Miguel &bull; Desde 1985</div>
+  <h1>Club Social<br>y <em>Deportivo</em><br>Trujui<br><em>Infantil</em></h1>
+  <p class="hero-sub">Más de 40 años construyendo comunidad en el barrio Trujui. Un espacio de deporte, valores y familia para los chicos de San Miguel.</p>
+  <div class="hero-btns">
+    <a href="#inscripcion" class="btn-rojo">Sumate al club</a>
+    <a href="#actividades" class="btn-borde">Ver actividades</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">1985</div><div class="hero-stat-label">Fundación</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">40+</div><div class="hero-stat-label">Años</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">2</div><div class="hero-stat-label">Sedes</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">10+</div><div class="hero-stat-label">Deportes</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">16 Nov</div><div class="hero-stat-label">Aniversario</div></div>
+  </div>
+</section>
+
+<!-- HISTORIA -->
+<section id="historia">
+  <div class="container">
+    <div class="historia-grid">
+      <div>
+        <div class="seccion-kicker">Quiénes somos</div>
+        <div class="seccion-titulo">Historia y valores</div>
+        <div class="linea-roja"></div>
+        <div class="historia-texto">
+          <p>El <strong>Club Social y Deportivo Trujui Infantil</strong> nació el <strong>16 de noviembre de 1985</strong> en el barrio Trujui de San Miguel. Desde entonces, se consolidó como un <strong>pilar fundamental para las familias locales</strong>, con una misión que va mucho más allá de lo competitivo.</p>
+          <p>El club funciona como un <strong>espacio de contención</strong> donde se transmiten valores fundamentales: el compañerismo, el respeto, la solidaridad y el sentido de pertenencia. Es, en definitiva, una institución que se mantiene en pie gracias al <strong>trabajo a pulmón</strong> de las familias, los delegados y los vecinos que entienden al deporte como la mejor herramienta para construir comunidad.</p>
+          <p>Con más de cuatro décadas de historia, el club creció en infraestructura, deportes y presencia comunitaria, siempre con el barrio Trujui como corazón.</p>
+        </div>
+        <div class="valores-grid">
+          <div class="valor-item"><span>🤝</span> Compañerismo</div>
+          <div class="valor-item"><span>🙏</span> Respeto</div>
+          <div class="valor-item"><span>❤️</span> Solidaridad</div>
+          <div class="valor-item"><span>🏠</span> Sentido de pertenencia</div>
+          <div class="valor-item"><span>💪</span> Trabajo a pulmón</div>
+          <div class="valor-item"><span>👨‍👩‍👧</span> Comunidad familiar</div>
+        </div>
+      </div>
+      <div>
+        <div class="timeline-item"><div class="timeline-año">1985</div><div class="timeline-desc"><strong>Fundación</strong>Nace el 16 de noviembre. Sede en Isabel La Católica 450, Trujui, San Miguel.</div></div>
+        <div class="timeline-item"><div class="timeline-año">1990s</div><div class="timeline-desc"><strong>Crecimiento del fútbol</strong>Se organizan las primeras categorías por año de nacimiento. El club se consolida como referente barrial.</div></div>
+        <div class="timeline-item"><div class="timeline-año">2000s</div><div class="timeline-desc"><strong>Segunda sede</strong>Se incorpora la sede de Las Tres Marías 171 para el fútbol en cancha de 11.</div></div>
+        <div class="timeline-item"><div class="timeline-año">2010s</div><div class="timeline-desc"><strong>Expansión de actividades</strong>Se suman taekwondo, handball, patín, vóley y actividades para adultos mayores.</div></div>
+        <div class="timeline-item"><div class="timeline-año">2021</div><div class="timeline-desc"><strong>Obras en sede principal</strong>Nueva cancha de futsal techada y comienzo del Centro de Actividades Múltiples (CAM).</div></div>
+        <div class="timeline-item"><div class="timeline-año">2022</div><div class="timeline-desc"><strong>Microcine</strong>Se inaugura el microcine. Gran festejo del Día del Niño con cientos de familias.</div></div>
+        <div class="timeline-item"><div class="timeline-año">2025</div><div class="timeline-desc"><strong>Iluminaria cancha de 11</strong>En febrero se instala iluminaria completa en Las Tres Marías 171. Los equipos ya pueden entrenar de tarde y los domingos no se suspenden por falta de luz.</div></div>
+        <div class="timeline-item"><div class="timeline-año">2026</div><div class="timeline-desc"><strong>¡Micro propio!</strong>El 10 de mayo se estrena el colectivo del club. Hito histórico para todo Trujui.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEDES -->
+<section id="sedes">
+  <div class="container">
+    <div class="seccion-kicker">Dónde encontrarnos</div>
+    <div class="seccion-titulo">Nuestras dos sedes</div>
+    <div class="linea-roja"></div>
+    <div class="sedes-grid">
+      <div class="sede-card">
+        <div class="sede-card-num">01</div>
+        <div class="sede-card-titulo">Sede Principal · Salón</div>
+        <div class="sede-card-subtitulo">Isabel La Católica 450 · San Miguel</div>
+        <div class="sede-card-dato"><span>📍</span><span>Isabel La Católica 450, Barrio Trujui, San Miguel, Buenos Aires</span></div>
+        <div class="sede-card-dato"><span>🏠</span><span>Salón de actividades, buffet, microcine, reuniones de comisión y eventos comunitarios</span></div>
+        <div class="sede-card-dato"><span>🎯</span><span>Sede de las <strong>disciplinas de interior</strong>: taekwondo, handball, patín, vóley, actividad física, alquiler de cancha de futsal</span></div>
+        <div class="sede-card-dato"><span>🎉</span><span>Salón de eventos para festivales, peñas, entregas de trofeos y celebraciones de aniversario</span></div>
+      </div>
+      <div class="sede-card">
+        <div class="sede-card-num">02</div>
+        <div class="sede-card-titulo">Sede Cancha de 11</div>
+        <div class="sede-card-subtitulo">Las Tres Marías 171 · San Miguel</div>
+        <div class="sede-card-dato"><span>📍</span><span>Las Tres Marías 171, San Miguel, Buenos Aires</span></div>
+        <div class="sede-card-dato"><span>⚽</span><span>Espacio dedicado al <strong>fútbol en cancha grande</strong>, donde las categorías infantiles y juveniles entrenan y disputan sus torneos de liga</span></div>
+        <div class="sede-card-dato"><span>🏆</span><span>Participación activa en <strong>ligas locales</strong> con categorías divididas por año de nacimiento</span></div>
+        <div class="sede-card-dato"><span>👦</span><span>Desde los más chiquitos que dan sus primeros pasos hasta jóvenes en etapa competitiva</span></div>
+        <div class="sede-card-dato"><span>💡</span><span><strong>Nueva iluminaria 2025</strong> — entrenamiento de tarde y domingos sin cortes por falta de luz</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MICRO -->
+<section id="micro">
+  <div class="container">
+    <div class="micro-grid">
+      <div class="micro-fotos">
+        <img src="imagenes/img_04.jpg" alt="Micro Trujui Femenino" class="micro-foto-principal">
+      </div>
+      <div class="micro-texto">
+        <div class="seccion-kicker">Hito histórico · Mayo 2026</div>
+        <div class="seccion-titulo">¡Tenemos micro propio!</div>
+        <div class="linea-roja"></div>
+        <div class="micro-badge">Estrenado el 10 de Mayo de 2026</div>
+        <p>Después de años de esfuerzo colectivo, el <strong>Club Trujui Infantil</strong> logró uno de sus sueños más grandes: tener su propio colectivo para movilizar a todos los equipos cuando juegan de visitante.</p>
+        <p>Ya no más depender de flete ajeno ni limitar la participación de los chicos. El micro es un símbolo del <strong>crecimiento constante</strong> del club, construido entre todos: socios, familias y comisión directiva.</p>
+        <p>Con los colores negro y rojo bien en alto, el micro del Trujui ya recorre la zona llevando a los equipos a cada cancha.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVIDADES -->
+<section id="actividades">
+  <div class="container">
+    <div class="seccion-kicker">Lo que hacemos</div>
+    <div class="seccion-titulo">Actividades y deportes</div>
+    <div class="linea-roja"></div>
+    <div class="actividades-grid">
+
+      <div class="actividad-card">
+        <img src="imagenes/img_06.jpg" alt="Fútbol Club Trujui - Somos Trujui" class="act-img">
+        <div class="act-body">
+          <div class="act-nombre">Fútbol infantil y juvenil</div>
+          <div class="act-desc">La disciplina insignia del club. Participamos en ligas locales con categorías por año de nacimiento, desde los más chiquitos hasta jóvenes en etapa competitiva.</div>
+          <div class="act-horarios"><div class="act-horario">📍 Cancha: Las Tres Marías 171</div><div class="act-horario">📅 Consultar horarios por categoría</div></div>
+        </div>
+      </div>
+
+      <div class="actividad-card">
+        <img src="imagenes/img_17.jpg" alt="Cancha de futsal Club Trujui" class="act-img">
+        <div class="act-body">
+          <div class="act-nombre">Futsal · Alquiler de cancha</div>
+          <div class="act-desc">Cancha de futsal techada disponible para alquiler por turnos. Ideal para grupos, amigos y eventos deportivos privados.</div>
+          <div class="act-horarios"><div class="act-horario">📍 Sede: Isabel La Católica 450</div><div class="act-horario">📅 Alquiler diario · Consultá disponibilidad</div></div>
+        </div>
+      </div>
+
+      <div class="actividad-card">
+        <img src="imagenes/img_08.jpg" alt="Handball Trujui" class="act-img">
+        <div class="act-body">
+          <div class="act-nombre">Handball</div>
+          <div class="act-desc">Clases de entrenamiento y partidos. Masculino y femenino. ¡Inscripciones abiertas!</div>
+          <div class="act-horarios">
+            <div class="act-horario">🏋️ Entrenamiento: Martes 21 a 22hs</div>
+            <div class="act-horario">🏆 Partidos: Sábados 20 a 22hs</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actividad-card">
+        <img src="imagenes/img_09.jpg" alt="Taekwondo Club Trujui" class="act-img" style="object-fit:contain;background:#fff;">
+        <div class="act-body">
+          <div class="act-nombre">Tae-Kwon-Do</div>
+          <div class="act-desc">Instructor Internacional Benítez Alberto 5°Dan. Infantiles, adolescentes y adultos en instalaciones propias del club.</div>
+          <div class="act-horarios">
+            <div class="act-horario">👦 Infantiles: Mar/Jue 19-20:15hs · Sáb 18-19:15hs</div>
+            <div class="act-horario">🧑 Adol/Adultos: Mar/Jue 20:30-22:15hs · Sáb 19:30-21hs</div>
+          </div>
+          <div class="act-contacto">📞 Informes: 11 2303-2670</div>
+        </div>
+      </div>
+
+      <div class="actividad-card">
+        <img src="imagenes/img_10.jpg" alt="Voley Club Trujui" class="act-img">
+        <div class="act-body">
+          <div class="act-nombre">Vóley</div>
+          <div class="act-desc">Inscripciones abiertas. Entrenamos en la cancha de la sede principal.</div>
+          <div class="act-horarios"><div class="act-horario">📅 Consultar días y horarios</div></div>
+          <div class="act-contacto">📞 Profe Pablo: 11 5514-5622 · Profe Pame: 11 6154-3662</div>
+          <div class="act-contacto">📱 Instagram: @26Voley</div>
+        </div>
+      </div>
+
+      <div class="actividad-card">
+        <img src="imagenes/img_11.jpg" alt="Patín Club Trujui" class="act-img">
+        <div class="act-body">
+          <div class="act-nombre">Patín artístico</div>
+          <div class="act-desc">Clases para principiantes con la Profe Tatiana. ¡Una actividad increíble para los más chicos!</div>
+          <div class="act-horarios"><div class="act-horario">📅 Todos los lunes · 18 a 19hs</div></div>
+          <div class="act-contacto">📞 Profe: 11 2724-7788 · Melina: 11 3051-9267</div>
+        </div>
+      </div>
+
+      <div class="actividad-card">
+        <img src="imagenes/img_12.jpg" alt="Actividad física tercera edad" class="act-img">
+        <div class="act-body">
+          <div class="act-nombre">Actividad física · 3ª Edad</div>
+          <div class="act-desc">Mejorá tu movilidad, fortalecé el cuerpo y la calidad de vida. Para adultos mayores.</div>
+          <div class="act-horarios">
+            <div class="act-horario">📅 Lunes y miércoles · 9hs</div>
+            <div class="act-horario">✅ Primera clase gratuita</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actividad-card">
+        <img src="imagenes/img_14.jpg" alt="Ballet Los Luceritos - Folklore Club Trujui" class="act-img">
+        <div class="act-body">
+          <div class="act-nombre">Folklore · Ballet Los Luceritos</div>
+          <div class="act-desc">Danza folklórica argentina a cargo del Prof. Javier Montenegro. Una actividad cultural única para chicos y grandes en la sede del club.</div>
+          <div class="act-horarios">
+            <div class="act-horario">📅 Consultar días y horarios</div>
+          </div>
+          <div class="act-contacto">📞 Prof. Javier Montenegro: 11-3259-5125</div>
+        </div>
+      </div>
+
+      <div class="actividad-card">
+        <img src="imagenes/img_15.jpg" alt="Gimnasio Club Trujui" class="act-img">
+        <div class="act-body">
+          <div class="act-nombre">Gimnasio</div>
+          <div class="act-desc">Nuevo gimnasio en la sede principal con equipamiento completo: bicicletas, bancos, pesas y más. Entrenamiento para todas las edades.</div>
+          <div class="act-horarios">
+            <div class="act-horario">📍 Sede: Isabel La Católica 450</div>
+            <div class="act-horario">📅 Consultar días y horarios</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actividad-card">
+        <img src="imagenes/img_16.jpg" alt="Microcine Club Trujui" class="act-img">
+        <div class="act-body">
+          <div class="act-nombre">Microcine</div>
+          <div class="act-desc">El club cuenta con su propio microcine inaugurado en 2022. Un espacio cultural para los socios y la comunidad del barrio Trujui.</div>
+          <div class="act-horarios">
+            <div class="act-horario">📍 Sede: Isabel La Católica 450</div>
+            <div class="act-horario">🎬 Consultar programación</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- NOTICIAS -->
+<section id="noticias">
+  <div class="container">
+    <div class="seccion-kicker">Novedades</div>
+    <div class="seccion-titulo">Últimas noticias</div>
+    <div class="linea-roja"></div>
+    <div class="noticias-grid" id="noticias-container"></div>
+    <p id="sin-noticias" style="display:none;text-align:center;color:#666;padding:3rem;font-size:15px;">No hay noticias publicadas todavía.</p>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="container">
+    <div class="contacto-grid">
+      <div>
+        <div class="seccion-kicker">Encontranos</div>
+        <div class="seccion-titulo">Contacto y ubicación</div>
+        <div class="linea-roja"></div>
+        <div class="contacto-datos">
+          <div class="contacto-dato">
+            <div class="contacto-icono">🏠</div>
+            <div><div class="contacto-label">Sede Principal</div><div class="contacto-val">Isabel La Católica 450<br><span style="font-size:13px;color:#999;">Barrio Trujui, San Miguel, Buenos Aires</span></div></div>
+          </div>
+          <div class="contacto-dato">
+            <div class="contacto-icono">⚽</div>
+            <div><div class="contacto-label">Sede Cancha de 11</div><div class="contacto-val">Las Tres Marías 171<br><span style="font-size:13px;color:#999;">San Miguel, Buenos Aires</span></div></div>
+          </div>
+          <div class="contacto-dato">
+            <div class="contacto-icono">📞</div>
+            <div><div class="contacto-label">Consultas</div><div class="contacto-val">11 6172-3016</div></div>
+          </div>
+          <div class="contacto-dato">
+            <div class="contacto-icono">🎂</div>
+            <div><div class="contacto-label">Aniversario del club</div><div class="contacto-val">16 de noviembre</div></div>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <div class="seccion-kicker" style="margin-bottom:.75rem;">Seguinos en redes</div>
+          <a class="red-link" href="https://www.instagram.com/trujui_infantil/" target="_blank"><span>📸</span> Instagram <em>@trujui_infantil</em></a>
+          <a class="red-link" href="https://www.facebook.com/trujui.infantil/" target="_blank"><span>👥</span> Facebook <em>trujui.infantil</em></a>
+          <a class="red-link" href="https://www.youtube.com/@clubsocialydeportivotrujui9659" target="_blank"><span>▶️</span> YouTube <em>Canal oficial</em></a>
+        </div>
+      </div>
+      <div class="mapa-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3290.5!2d-58.7282!3d-34.5265!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bc9c3b5c5c5c5c%3A0x0!2sIsabel+la+Cat%C3%B3lica+450%2C+Trujui%2C+San+Miguel!5e0!3m2!1ses!2sar!4v1680000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación Club Trujui Infantil"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMATE AL CLUB -->
+<section id="inscripcion">
+  <div class="container">
+    <div class="inscripcion-wrap">
+      <div class="inscripcion-info">
+        <div class="seccion-kicker">Sumate al club</div>
+        <div class="seccion-titulo">Sumate al club</div>
+        <div class="linea-roja"></div>
+        <p>Acercate a cualquiera de nuestras sedes o escribinos por WhatsApp para consultar días, horarios y aranceles. Todos los niveles, todas las edades.</p>
+        <div class="precios-tabla">
+          <div class="precio-row"><span class="precio-act">⚽ Fútbol infantil/juvenil</span></div>
+          <div class="precio-row"><span class="precio-act">🥋 Taekwondo</span></div>
+          <div class="precio-row"><span class="precio-act">🏐 Vóley</span></div>
+          <div class="precio-row"><span class="precio-act">🤾 Handball</span></div>
+          <div class="precio-row"><span class="precio-act">⛸️ Patín artístico</span></div>
+          <div class="precio-row"><span class="precio-act">🎯 Alquiler cancha futsal</span></div>
+          <div class="precio-row"><span class="precio-act">🏋️ Act. física 3ª edad</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1.5rem;justify-content:center;">
+        <div class="seccion-kicker">Consultá días y horarios en</div>
+        <div class="sede-card" style="position:relative;">
+          <div class="sede-card::before"></div>
+          <div class="sede-card-titulo">🏠 Sede Principal · Salón</div>
+          <div class="sede-card-subtitulo">Isabel La Católica 450 · San Miguel</div>
+          <div class="sede-card-dato"><span>📅</span><span>Consultá días y horarios de cada disciplina directamente en sede</span></div>
+        </div>
+        <div class="sede-card" style="position:relative;">
+          <div class="sede-card-titulo">⚽ Sede Cancha de 11</div>
+          <div class="sede-card-subtitulo">Las Tres Marías 171 · San Miguel</div>
+          <div class="sede-card-dato"><span>📅</span><span>Fútbol infantil y juvenil — consultá horarios por categoría</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-wrap"><img src="imagenes/img_13.jpg" alt="Logo Trujui Infantil"></div>
+        <div class="footer-nombre">Club Social y Deportivo<br>Trujui Infantil</div>
+        <p class="footer-desc">Fundado el 16 de noviembre de 1985<br>Isabel La Católica 450 · Barrio Trujui<br>San Miguel, Buenos Aires</p>
+      </div>
+      <div class="footer-col">
+        <h4>El club</h4>
+        <ul>
+          <li><a href="#historia">Historia y valores</a></li>
+          <li><a href="#sedes">Nuestras sedes</a></li>
+          <li><a href="#micro">Nuestro micro</a></li>
+          <li><a href="#actividades">Actividades</a></li>
+          <li><a href="#noticias">Noticias</a></li>
+          <li><a href="#inscripcion">Sumate al club</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Redes</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/trujui_infantil/" target="_blank">Instagram</a></li>
+          <li><a href="https://www.facebook.com/trujui.infantil/" target="_blank">Facebook</a></li>
+          <li><a href="https://www.youtube.com/@clubsocialydeportivotrujui9659" target="_blank">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Club Social y Deportivo Trujui Infantil · Todos los derechos reservados</span>
+      <a href="#" class="admin-link" onclick="abrirAdmin(event)">admin</a>
+    </div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX ACTIVIDADES -->
+<div id="lightbox" onclick="cerrarLightbox()">
+  <button id="lightbox-cerrar" onclick="cerrarLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+  <div id="lightbox-info">
+    <div id="lightbox-nombre"></div>
+    <div id="lightbox-desc"></div>
+  </div>
+</div>
+
+<!-- PANEL ADMIN -->
+<div id="admin-overlay">
+  <div class="admin-modal">
+    <button class="admin-cerrar" onclick="cerrarAdmin()">✕</button>
+    <div id="login-panel">
+      <div class="admin-titulo">Panel <span>Admin</span></div>
+      <div class="admin-form">
+        <input type="text" id="admin-user" placeholder="Usuario" autocomplete="off">
+        <input type="password" id="admin-pass" placeholder="Contraseña">
+        <p class="login-error" id="login-error">Usuario o contraseña incorrectos.</p>
+        <button class="admin-btn-rojo" onclick="hacerLogin()">Ingresar →</button>
+      </div>
+    </div>
+    <div id="gestion-panel">
+      <div class="admin-titulo">Panel <span>Admin</span></div>
+      <div class="tab-btns">
+        <button class="tab-btn activo" id="tbtn-publicar" onclick="cambiarTab('publicar',this)">Publicar noticia</button>
+        <button class="tab-btn" id="tbtn-lista" onclick="cambiarTab('lista',this)">Noticias publicadas</button>
+      </div>
+      <div class="tab-panel activo" id="tab-publicar">
+        <div class="admin-form">
+          <input type="text" id="n-titulo" placeholder="Título de la noticia *">
+          <input type="text" id="n-categoria" placeholder="Categoría (ej: Fútbol, Evento, Obras...)">
+          <textarea id="n-texto" placeholder="Texto de la noticia..."></textarea>
+          <div class="upload-area">
+            <div class="upload-texto"><strong>📷 Subir imagen</strong>Hacé clic o arrastrá una foto (JPG/PNG · máx 2MB)</div>
+            <input type="file" id="n-imagen" accept="image/*" onchange="previsualizarImagen(this)">
+          </div>
+          <img id="preview-img" alt="Vista previa">
+          <button class="admin-btn-rojo" onclick="publicarNoticia()">Publicar noticia →</button>
+          <div class="ok-msg" id="ok-publicar">✅ Noticia publicada correctamente.</div>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-lista">
+        <div id="lista-admin"></div>
+        <p id="lista-vacia" style="color:#666;font-size:14px;display:none;">No hay noticias publicadas todavía.</p>
+      </div>
+      <div class="admin-sep"></div>
+      <button onclick="hacerLogout()" style="background:none;border:1px solid #444;color:#999;padding:8px 16px;cursor:pointer;font-size:13px;">Cerrar sesión</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ADMIN_USER='trujui',ADMIN_PASS='trujui2025',STORAGE_KEY='trujui_noticias_v2';
+function toggleMenu(){document.getElementById('nav-menu').classList.toggle('abierto');}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav-menu').classList.remove('abierto')));
+function abrirAdmin(e){e&&e.preventDefault();document.getElementById('admin-overlay').classList.add('abierto');if(sessionStorage.getItem('admin_ok'))mostrarGestion();}
+function cerrarAdmin(){document.getElementById('admin-overlay').classList.remove('abierto');}
+document.getElementById('admin-overlay').addEventListener('click',function(e){if(e.target===this)cerrarAdmin();});
+function hacerLogin(){
+  const u=document.getElementById('admin-user').value.trim(),p=document.getElementById('admin-pass').value;
+  if(u===ADMIN_USER&&p===ADMIN_PASS){sessionStorage.setItem('admin_ok','1');document.getElementById('login-error').style.display='none';mostrarGestion();}
+  else document.getElementById('login-error').style.display='block';
+}
+document.getElementById('admin-pass').addEventListener('keydown',e=>{if(e.key==='Enter')hacerLogin();});
+function mostrarGestion(){document.getElementById('login-panel').style.display='none';document.getElementById('gestion-panel').style.display='block';}
+function hacerLogout(){sessionStorage.removeItem('admin_ok');document.getElementById('login-panel').style.display='block';document.getElementById('gestion-panel').style.display='none';document.getElementById('admin-user').value='';document.getElementById('admin-pass').value='';}
+function cambiarTab(tab,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('activo'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('activo'));
+  btn.classList.add('activo');document.getElementById('tab-'+tab).classList.add('activo');
+  if(tab==='lista')renderListaAdmin();
+}
+function previsualizarImagen(input){
+  const file=input.files[0],preview=document.getElementById('preview-img');
+  if(!file){preview.style.display='none';return;}
+  const r=new FileReader();r.onload=e=>{preview.src=e.target.result;preview.style.display='block';};r.readAsDataURL(file);
+}
+function publicarNoticia(){
+  const titulo=document.getElementById('n-titulo').value.trim();
+  const categoria=document.getElementById('n-categoria').value.trim()||'Noticias';
+  const texto=document.getElementById('n-texto').value.trim();
+  const imgFile=document.getElementById('n-imagen').files[0];
+  if(!titulo){alert('Por favor escribí un título.');return;}
+  function guardar(imgData){
+    const arr=cargarNoticias();
+    arr.unshift({id:Date.now(),titulo,categoria,texto,imagen:imgData||null,fecha:new Date().toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'})});
+    try{localStorage.setItem(STORAGE_KEY,JSON.stringify(arr));}
+    catch(e){alert('La imagen es muy grande. Usá una foto más pequeña (menos de 1MB).');return;}
+    renderNoticias();limpiarForm();
+    const ok=document.getElementById('ok-publicar');ok.style.display='block';setTimeout(()=>ok.style.display='none',3000);
+  }
+  if(imgFile){const r=new FileReader();r.onload=e=>guardar(e.target.result);r.readAsDataURL(imgFile);}
+  else guardar(null);
+}
+function limpiarForm(){
+  ['n-titulo','n-categoria','n-texto'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('n-imagen').value='';document.getElementById('preview-img').style.display='none';
+}
+function cargarNoticias(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');}catch{return[];}}
+const NOTICIAS_FIJAS=[];
+function renderNoticias(){
+  const container=document.getElementById('noticias-container'),sinNot=document.getElementById('sin-noticias');
+  const todas=[...cargarNoticias(),...NOTICIAS_FIJAS];
+  container.innerHTML='';
+  if(todas.length===0){sinNot.style.display='block';return;}
+  sinNot.style.display='none';
+  todas.forEach(n=>{
+    const card=document.createElement('div');card.className='noticia-card';
+    const imgHtml=n.imagen?`<img class="noticia-img" src="${n.imagen}" alt="${n.titulo}">`:`<div class="noticia-img-placeholder">${n.emoji||'📰'}</div>`;
+    card.innerHTML=`${imgHtml}<div class="noticia-body"><div class="noticia-tag">${n.categoria}</div><div class="noticia-titulo">${n.titulo}</div>${n.texto?`<div class="noticia-texto">${n.texto.substring(0,140)}${n.texto.length>140?'...':''}</div>`:''}<div class="noticia-fecha">${n.fecha}</div></div>`;
+    container.appendChild(card);
+  });
+}
+function renderListaAdmin(){
+  const lista=document.getElementById('lista-admin'),vacia=document.getElementById('lista-vacia');
+  const arr=cargarNoticias();lista.innerHTML='';
+  if(arr.length===0){vacia.style.display='block';return;}
+  vacia.style.display='none';
+  arr.forEach(n=>{
+    const item=document.createElement('div');item.className='noticia-admin-item';
+    item.innerHTML=`<div><div class="noticia-admin-titulo">${n.titulo}</div><div class="noticia-admin-fecha">${n.categoria} · ${n.fecha}</div></div><button class="btn-borrar" onclick="borrarNoticia(${n.id})">Borrar</button>`;
+    lista.appendChild(item);
+  });
+}
+function borrarNoticia(id){
+  if(!confirm('¿Seguro que querés borrar esta noticia?'))return;
+  const arr=cargarNoticias().filter(n=>n.id!==id);
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(arr));renderListaAdmin();renderNoticias();
+}
+
+// LIGHTBOX ACTIVIDADES
+function abrirLightbox(img, nombre, desc) {
+  document.getElementById('lightbox-img').src = img;
+  document.getElementById('lightbox-nombre').textContent = nombre;
+  document.getElementById('lightbox-desc').textContent = desc;
+  document.getElementById('lightbox').classList.add('abierto');
+  document.body.style.overflow = 'hidden';
+}
+function cerrarLightbox() {
+  document.getElementById('lightbox').classList.remove('abierto');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape') cerrarLightbox(); });
+document.querySelectorAll('.actividad-card').forEach(card => {
+  const img = card.querySelector('.act-img');
+  if (!img) return;
+  const nombre = card.querySelector('.act-nombre')?.textContent || '';
+  const desc = card.querySelector('.act-desc')?.textContent || '';
+  card.addEventListener('click', () => abrirLightbox(img.src, nombre, desc));
+});
+
+renderNoticias();
+</script>
+</body>
+</html>
